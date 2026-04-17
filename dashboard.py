@@ -160,9 +160,11 @@ with st.expander("SUMMERY TABLE"):
 
 #CREATE A SCATTER PLOT
 data1 = px.scatter(filtered_df, x = "Sales", y = "Profit", size = "Quantity")
-data1['layout'].update(title="RALATIONSHIP BETWEEN SALES AND PROFITS USING SCATTER PLOT!!",
-                       titlefont = dict(size=20),xaxis = dict(title="Sales",titlefont=dict(size=19)),
-                       yaxis = dict(title = "Profit", titlefont = dict(size=19)))
+data1['layout'].update(
+    title=dict(text="RELATIONSHIP BETWEEN SALES AND PROFITS USING SCATTER PLOT!!", font=dict(size=20)),
+    xaxis=dict(title=dict(text="Sales", font=dict(size=19))),
+    yaxis=dict(title=dict(text="Profit", font=dict(size=19)))
+)
 st.plotly_chart(data1,use_container_width=True)
 
 with st.expander("View Data"):
