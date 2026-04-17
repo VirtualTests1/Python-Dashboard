@@ -18,7 +18,18 @@ df = pd.read_csv(csv_path, encoding="ISO-8859-1")
 
 
 col1,col2 = st.columns((2)) 
-df["Order Date"] = pd.to_datetime(df["Order Date"])
+order_date_str = df["Order Date"].copy()
+df["Order Date"] = pd.to_datetime(order_date_str, errors='coerce')
+
+date_formats = ['%m/%d/%Y', '%m-%d-%Y', '%m/%d/%y', '%m-%d-%y']
+for fmt in date_formats:
+    na_mask = df["Order Date"].isna()
+    if na_mask.any():
+        df.loc[na_mask, "Order Date"] = pd.to_datetime(
+            order_date_str[na_mask], 
+            format=fmt, 
+            errors='coerce'
+        )
 
 #GETTING THE MIN AND MAX DATE
 startDate = pd.to_datetime(df["Order Date"]).min()
